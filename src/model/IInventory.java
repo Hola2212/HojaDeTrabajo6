@@ -4,7 +4,7 @@ public interface IInventory {
     void addProduct(String product);
     void showCategory(String product);
     void showCart();
-    void showOrderedCart();
+    void showSortedCart();
     void showInventory();
     void showSortedInventory();
 }
