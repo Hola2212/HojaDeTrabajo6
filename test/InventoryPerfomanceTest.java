@@ -4,23 +4,20 @@ import java.util.*;
 class InventoryPerformanceTest {
 
     @Test
-    void testHashMapPerformance() {
+    void testHashMapPerformance() throws InterruptedException {
         Map<String, String> map = new HashMap<>();
-
-        // llenar mapa
         for (int i = 0; i < 100000; i++) {
             map.put("Producto" + i, "Categoria");
         }
-
+        Thread.sleep(2000); // da tiempo a VisualVM
         long start = System.nanoTime();
-
-        for (int i = 0; i < 100000; i++) {
-            map.get("Producto50000");
+        for (int j = 0; j < 200; j++) {
+            for (int i = 0; i < 100000; i++) {
+                map.get("Producto50000");
+            }
         }
-
         long end = System.nanoTime();
-
-        System.out.println("HashMap tiempo: " + (end - start) + " ns");
+        System.out.println("Tiempo: " + (end - start));
     }
 
     @Test
